@@ -4,7 +4,7 @@ import PackageDescription
 let package = Package(
     name: "LayoutKit",
     platforms: [
-        .iOS(.v11), .tvOS(.v11), .macOS(.v10_13)
+        .iOS(.v12), .tvOS(.v12)
     ],
     products: [
         .library(name: "LayoutKit", targets: ["LayoutKit"])
@@ -13,7 +13,19 @@ let package = Package(
         .target(
             name: "LayoutKit",
             path: "Sources",
-            exclude: ["docs", "ExampleLayouts", "LayoutKit.playground", "LayoutKit.xcodeproj", "LayoutKitObjCSampleApp", "LayoutKitSampleApp", "LayoutKitTests", "Tests"]
+            exclude: [
+                "ObjCSupport",
+                "LayoutKit.h",
+                "LayoutKitObjC.h",
+                "Info.plist",
+                "AppKitSupport.swift"
+            ]
+        ),
+        .testTarget(
+            name: "LayoutKitTests",
+            dependencies: ["LayoutKit"],
+            path: "LayoutKitTests",
+            exclude: ["Info.plist"]
         )
     ],
     swiftLanguageVersions: [.v5]
